@@ -102,6 +102,11 @@
       .snow .l2{ text-shadow:0 0 7px rgba(190,220,255,.85); opacity:.8; }
       .snow .l3{ text-shadow:0 0 10px rgba(255,255,255,.95); opacity:.98; }
       .snow .spark{ color:var(--gold-hi); text-shadow:0 0 9px rgba(245,185,33,.9); animation-name:fall, twinkle; animation-timing-function:linear, ease-in-out; animation-iteration-count:infinite, infinite; }
+      #snow{ opacity:.82; }
+      .snow-front{ z-index:100; }
+      .snow .f1{ text-shadow:0 0 4px rgba(190,220,255,.5); opacity:.3; }
+      .snow .f2{ text-shadow:0 0 6px rgba(220,235,255,.65); opacity:.45; }
+      .snow .f3{ text-shadow:0 0 8px rgba(255,255,255,.8); opacity:.62; }
       @keyframes fall{ to{ transform:translateY(108vh) rotate(46deg); } }
       @keyframes twinkle{ 0%,100%{ opacity:.15; } 50%{ opacity:.85; } }
       @media (prefers-reduced-motion: reduce){
@@ -548,6 +553,7 @@
 
     <div class="confetti" id="confetti" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status"></div>
+    <div class="snow snow-front" id="snowFront" aria-hidden="true"></div>
 
     <script>
     "use strict";
@@ -713,6 +719,25 @@
         g.style.animationDelay = (-Math.random()*16) + "s, " + (-Math.random()*3) + "s";
         box.appendChild(g);
       }
+      /* Nieve en primer plano: cae sobre todo (carta, premios, modales),
+         con copos más suaves para no tapar textos ni fotos. */
+      var front = $("snowFront"), flayers = [
+        { cls:"f1", n:9, size:[6,10],  dur:[15,22] },
+        { cls:"f2", n:7, size:[10,16], dur:[10,16] },
+        { cls:"f3", n:4, size:[16,23], dur:[8,12] }
+      ];
+      flayers.forEach(function(L){
+        for (var i=0;i<L.n;i++){
+          var s = document.createElement("span");
+          s.className = L.cls;
+          s.textContent = flakes[Math.floor(Math.random()*3)];
+          s.style.left = Math.random()*100 + "vw";
+          s.style.fontSize = (L.size[0] + Math.random()*(L.size[1]-L.size[0])) + "px";
+          s.style.animationDuration = (L.dur[0] + Math.random()*(L.dur[1]-L.dur[0])) + "s";
+          s.style.animationDelay = (-Math.random()*18) + "s";
+          front.appendChild(s);
+        }
+      });
     })();
 
     /* ================= GALERÍA ================= */
